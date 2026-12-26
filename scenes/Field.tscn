@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://c2rae01ups0xf"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_recie"]
+albedo_color = Color(0.5647059, 0.29411766, 0.13725491, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_yfr1v"]
+material = SubResource("StandardMaterial3D_recie")
+
+[node name="Node3D" type="Node3D" unique_id=988299363]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=172071869]
+mesh = SubResource("PlaneMesh_yfr1v")

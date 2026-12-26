@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://c45iojnv5x8n4"]
+
+[ext_resource type="Script" path="res://Man.cs" id="1_man"]
+[ext_resource type="Script" path="res://StateMachine.cs" id="2_machine"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_recie"]
+albedo_color = Color(0.22352941, 1, 1, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_yfr1v"]
+material = SubResource("StandardMaterial3D_recie")
+radius = 0.13085938
+height = 0.6320801
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yfr1v"]
+
+[node name="Node3D" type="CharacterBody3D" unique_id=118323717]
+script = ExtResource("1_man")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1631548998]
+transform = Transform3D(0.42813277, 0, 0, 0, 0.42813277, 0, 0, 0, 0.42813277, 0, 0.08898926, 0)
+mesh = SubResource("CapsuleMesh_yfr1v")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=338722196]
+transform = Transform3D(0.13372535, 0, 0, 0, 0.13372535, 0, 0, 0, 0.13372535, 0, 0.08590841, 0)
+shape = SubResource("CapsuleShape3D_yfr1v")
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("2_machine")
