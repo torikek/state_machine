@@ -1,12 +1,57 @@
 [gd_scene format=3 uid="uid://c2rae01ups0xf"]
 
+[ext_resource type="PackedScene" uid="uid://daml42giiqesm" path="res://scenes/Ball.tscn" id="1_x2uev"]
+[ext_resource type="PackedScene" uid="uid://c45iojnv5x8n4" path="res://scenes/Man.tscn" id="2_man"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_recie"]
 albedo_color = Color(0.5647059, 0.29411766, 0.13725491, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_yfr1v"]
 material = SubResource("StandardMaterial3D_recie")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(2, 0.1, 2)
+
+[sub_resource type="Gradient" id="Gradient_x2uev"]
+offsets = PackedFloat32Array(0.021472393, 0.9969325, 1)
+colors = PackedColorArray(0.050980393, 0.050980393, 1, 1, 0, 0, 1, 1, 0, 0.39607844, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_f6n6q"]
+gradient = SubResource("Gradient_x2uev")
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_bmg02"]
+panorama = SubResource("GradientTexture2D_f6n6q")
+
+[sub_resource type="Sky" id="Sky_recie"]
+sky_material = SubResource("PanoramaSkyMaterial_bmg02")
+
+[sub_resource type="Environment" id="Environment_yfr1v"]
+background_mode = 2
+sky = SubResource("Sky_recie")
+
 [node name="Node3D" type="Node3D" unique_id=988299363]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=172071869]
 mesh = SubResource("PlaneMesh_yfr1v")
+
+[node name="FloorBody" type="StaticBody3D" parent="." unique_id=1595816079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorBody" unique_id=625262081]
+shape = SubResource("BoxShape3D_floor")
+
+[node name="Node3D" parent="." unique_id=985483991 instance=ExtResource("1_x2uev")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04486844, 0, 0.6909019)
+
+[node name="Man" parent="." unique_id=1210554774 node_paths=PackedStringArray("Target") instance=ExtResource("2_man")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.02, 0.2)
+Target = NodePath("../Node3D")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2034710797]
+transform = Transform3D(1, 0, 0, 0, 0.6417097, 0.7669476, 0, -0.7669476, 0.6417097, 0, 0.7130728, 1.0924122)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1552698564]
+environment = SubResource("Environment_yfr1v")
+
+[node name="AreaLight3D" type="AreaLight3D" parent="WorldEnvironment" unique_id=738709823]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.6310581, 0.00096195936)

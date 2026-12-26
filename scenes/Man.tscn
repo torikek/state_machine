@@ -2,6 +2,11 @@
 
 [ext_resource type="Script" path="res://Man.cs" id="1_man"]
 [ext_resource type="Script" path="res://StateMachine.cs" id="2_machine"]
+[ext_resource type="Script" path="res://PatrolState.cs" id="3_patrol"]
+[ext_resource type="Script" path="res://ChaseState.cs" id="4_chase"]
+[ext_resource type="Script" path="res://AttackState.cs" id="5_attack"]
+[ext_resource type="Script" path="res://RetreatState.cs" id="6_retreat"]
+[ext_resource type="Script" path="res://RecoverState.cs" id="7_recover"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_recie"]
 albedo_color = Color(0.22352941, 1, 1, 1)
@@ -24,5 +29,21 @@ mesh = SubResource("CapsuleMesh_yfr1v")
 transform = Transform3D(0.13372535, 0, 0, 0, 0.13372535, 0, 0, 0, 0.13372535, 0, 0.08590841, 0)
 shape = SubResource("CapsuleShape3D_yfr1v")
 
-[node name="StateMachine" type="Node" parent="."]
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("InitialState")]
 script = ExtResource("2_machine")
+InitialState = NodePath("Patrol")
+
+[node name="Patrol" type="Node" parent="StateMachine"]
+script = ExtResource("3_patrol")
+
+[node name="Chase" type="Node" parent="StateMachine"]
+script = ExtResource("4_chase")
+
+[node name="Attack" type="Node" parent="StateMachine"]
+script = ExtResource("5_attack")
+
+[node name="Retreat" type="Node" parent="StateMachine"]
+script = ExtResource("6_retreat")
+
+[node name="Recover" type="Node" parent="StateMachine"]
+script = ExtResource("7_recover")

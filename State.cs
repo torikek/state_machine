@@ -1,5 +1,5 @@
 using Godot;
-/// <summary>Базовый класс отдельного состояния сущности.</summary>
+//Базовый класс отдельного состояния сущности
 public abstract partial class State : Node
 {
     protected StateMachine Machine { get; private set; }

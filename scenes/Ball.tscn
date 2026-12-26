@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://daml42giiqesm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_recie"]
+albedo_color = Color(1, 0.10980392, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_yfr1v"]
+material = SubResource("StandardMaterial3D_recie")
+radius = 0.2
+height = 0.4
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_yfr1v"]
+radius = 0.12
+
+[node name="Node3D" type="CharacterBody3D" unique_id=1595468659]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=458920148]
+transform = Transform3D(0.63, 0, 0, 0, 0.6, 0, 0, 0, 0.56613046, 0, 0, 0)
+mesh = SubResource("SphereMesh_yfr1v")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2037738463]
+shape = SubResource("SphereShape3D_yfr1v")

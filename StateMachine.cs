@@ -1,6 +1,6 @@
 using Godot;
 
-/// <summary>Хранит активное состояние и выполняет переходы по запросу состояний.</summary>
+// Хранит активное состояние и выполняет переходы по запросу состояний
 public partial class StateMachine : Node
 {
     [Export] public State InitialState { get; set; }
@@ -33,7 +33,7 @@ public partial class StateMachine : Node
         CurrentState?.PhysicsUpdate(delta);
     }
 
-    /// <summary>Завершает текущее состояние и запускает указанное дочернее состояние.</summary>
+    // Завершает текущее состояние и запускает указанное дочернее состояние
     public void ChangeState(State nextState)
     {
         if (Entity == null || nextState == null || nextState.GetParent() != this)
@@ -47,6 +47,7 @@ public partial class StateMachine : Node
 
         CurrentState?.Exit();
         CurrentState = nextState;
+        GD.Print($"Состояние Man: {CurrentState.Name}");
         CurrentState.Enter();
     }
 }
