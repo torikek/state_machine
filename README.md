@@ -69,9 +69,9 @@ classDiagram
 
     class State {
         <<abstract>>
-        #StateMachine Machine
-        #Man Entity
-        ~Initialize(StateMachine machine) void
+        -StateMachine Machine
+        -Man Entity
+        +Initialize(StateMachine machine) void
         +Enter() void
         +PhysicsUpdate(double delta) void
         +Exit() void

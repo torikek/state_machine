@@ -1,6 +1,6 @@
 using Godot;
 
-//Физическое тело сущности, управляемое её состояниями.
+//Физическое тело сущности, управляемое её состояниями
 public partial class Man : CharacterBody3D
 {
     [Export] public float Gravity { get; set; } = 9.8f;
