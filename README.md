@@ -51,6 +51,8 @@ Ball (CharacterBody3D)
 
 ### UML-диаграмма классов
 
+Диаграмма содержит все поля, свойства и методы, объявленные в скриптах проекта. Унаследованные члены Godot отдельно не перечислены. Обозначения доступа: `+` — public, `-` — private, `#` — protected, `~` — internal. У свойств `State.Machine`, `StateMachine.Entity`, `StateMachine.CurrentState`, `Man.Health` и `Man.PatrolCenter` сеттер приватный; `State.Entity`, `Man.HasTarget` и `Man.DistanceToTarget` доступны только для чтения. Параметры с атрибутом `[Export]` доступны в инспекторе Godot.
+
 ```mermaid
 classDiagram
     Node <|-- State
@@ -67,21 +69,71 @@ classDiagram
 
     class State {
         <<abstract>>
-        +Enter()
-        +PhysicsUpdate(delta)
-        +Exit()
+        #StateMachine Machine
+        #Man Entity
+        ~Initialize(StateMachine machine) void
+        +Enter() void
+        +PhysicsUpdate(double delta) void
+        +Exit() void
     }
     class StateMachine {
-        +InitialState
-        +CurrentState
-        +ChangeState(nextState)
+        +State InitialState
+        +Man Entity
+        +State CurrentState
+        +_Ready() void
+        +_PhysicsProcess(double delta) void
+        +ChangeState(State nextState) void
     }
     class Man {
-        +Target
-        +Health
-        +SetHorizontalVelocity(velocity)
-        +MoveToward(position)
-        +Heal(delta)
+        +float Gravity
+        +Node3D Target
+        +float MaxHealth
+        +float DamageFromBall
+        +float DamageInterval
+        +float DetectionRadius
+        +float AttackDistance
+        +float LeaveAttackDistance
+        +float SafeDistance
+        +float LowHealthThreshold
+        +float MoveSpeed
+        +float PatrolRadius
+        +float RecoverPerSecond
+        +float MaxRetreatTime
+        +float MaxRecoverTime
+        +float Health
+        +Vector3 PatrolCenter
+        -float _damageCooldown
+        +bool HasTarget
+        +float DistanceToTarget
+        +_Ready() void
+        +HorizontalDirectionTo(Vector3 position) Vector3
+        +MoveToward(Vector3 position) void
+        +Heal(double delta) void
+        +SetHorizontalVelocity(Vector3 velocity) void
+        +_PhysicsProcess(double delta) void
+    }
+    class PatrolState {
+        -int _direction
+        +PhysicsUpdate(double delta) void
+    }
+    class ChaseState {
+        +PhysicsUpdate(double delta) void
+    }
+    class AttackState {
+        +float AttackInterval
+        -float _attackTimer
+        +Enter() void
+        +PhysicsUpdate(double delta) void
+    }
+    class RetreatState {
+        -float _elapsed
+        +Enter() void
+        +PhysicsUpdate(double delta) void
+    }
+    class RecoverState {
+        -float _elapsed
+        +Enter() void
+        +PhysicsUpdate(double delta) void
     }
 ```
 
